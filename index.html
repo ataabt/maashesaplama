@@ -23,8 +23,29 @@
         
         .history-item { background: white; border-left: 5px solid #2c5364; margin-bottom: 10px; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
         
-        .btn-hesapla { background-color: #203a43; color: white; font-weight: bold; padding: 12px; border-radius: 10px; width: 100%; transition: 0.2s; }
-        .btn-hesapla:hover { background-color: #0f2027; }
+        /* BUTON STİLLERİ (GÜNCELLENDİ) */
+        .btn-hesapla { 
+            background-color: #203a43; 
+            color: white; 
+            font-weight: bold; 
+            padding: 12px; 
+            border-radius: 10px; 
+            width: 100%; 
+            border: none;
+            transition: 0.2s; 
+        }
+        /* Mouse üzerine gelince */
+        .btn-hesapla:hover { 
+            background-color: #162b33; 
+            color: white;
+        }
+        /* Tıklanınca (Active/Focus) - Sorunu çözen kısım */
+        .btn-hesapla:active, .btn-hesapla:focus {
+            background-color: #0f2027 !important; 
+            color: white !important; 
+            box-shadow: none !important;
+            border: 2px solid #2c5364; /* Tıklandığını belli eden çerçeve */
+        }
         
         .zam-input-group { background-color: #f8f9fa; padding: 10px; border-radius: 10px; border: 1px dashed #ced4da; margin-bottom: 15px; }
     </style>
@@ -57,7 +78,7 @@
                             </div>
                             <div class="col-4">
                                 <input type="number" step="0.1" class="form-control border-primary text-center fw-bold text-primary" 
-                                       id="zam_orani" placeholder="30" oninput="fiyatOtoHesapla()">
+                                       id="zam_orani" placeholder="" oninput="fiyatOtoHesapla()">
                             </div>
                         </div>
 
@@ -65,7 +86,7 @@
                             <label class="form-label text-dark fw-bold">Yeni Birim Ücret (TL)</label>
                             <input type="number" step="0.01" class="form-control form-control-lg border-dark fw-bold" 
                                    id="yeni_ucret" placeholder="Örn: 221" oninput="oranGuncelle()" required>
-                            <div class="form-text small">Burayı elinle değiştirirsen, yukarıdaki yüzde otomatik güncellenir.</div>
+                            <div class="form-text small">Burayı değiştirirseniz yüzde otomatik hesaplanır.</div>
                         </div>
 
                         <div class="mb-4">
@@ -137,7 +158,6 @@
 
         if (!isNaN(eski) && !isNaN(yeni) && eski > 0) {
             let oran = ((yeni - eski) / eski) * 100;
-            // Input aktif değilse (kullanıcı oraya yazmıyorsa) güncelle
             if(document.activeElement.id !== "zam_orani") {
                  document.getElementById('zam_orani').value = oran.toFixed(2);
             }
